@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Documentation - Learning Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="header">
+    <h1>API Documentation</h1>
+    <p>Learning Management System</p>
+  </div>
+
+  <div class="info-box">
+    <h4>Base Information</h4>
+    <p><strong>Base URL:</strong> http://localhost/lms-api/api</p>
+    <p><strong>Authentication:</strong> JWT Bearer Token</p>
+  </div>
+
+  <!-- AUTH -->
+  <div class="section" id="auth">
+    <h2># Authentication Management</h2>
+
+    <div class="endpoint">
+      <div class="endpoint-header">
+        <h3><span class="method post">POST</span> /auth/register.php</h3>
+      </div>
+      <div class="endpoint-content">
+        <p><strong>Description:</strong> Register a new user</p>
+        <h4>Request Body:</h4>
+        <div class="code-block"><pre>{
+  "name": "Juliana",
+  "email": "juliana@example.com",
+  "password": "password123",
+  "role": "student"
+}</pre></div>
+        <h4>Response (201):</h4>
+        <div class="code-block"><pre>{
+  "status": true,
+  "message": "User registered successfully"
+}</pre></div>
+      </div>
+    </div>
+
+    <div class="endpoint">
+      <div class="endpoint-header">
+        <h3><span class="method post">POST</span> /auth/login.php</h3>
+      </div>
+      <div class="endpoint-content">
+        <p><strong>Description:</strong> Login user and get JWT token</p>
+        <h4>Request Body:</h4>
+        <div class="code-block"><pre>{
+  "email": "juliana@example.com",
+  "password": "password123"
+}</pre></div>
+        <h4>Response (200):</h4>
+        <div class="code-block"><pre>{
+  "status": true,
+  "message": "Login success",
+  "data": {
+    "name": "Juliana Administrator",
+    "token": "eyJhbGciOiJIUzI1NiIsI..."
+  }
+}</pre></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COURSES -->
+  <div class="section" id="courses">
+    <h2># Courses</h2>
+
+    <div class="endpoint">
+      <div class="endpoint-header">
+        <h3><span class="method post">POST</span> /courses/list.php</h3>
+      </div>
+      <div class="endpoint-content">
+        <p><strong>Description:</strong> Get courses list</p>
+        <h4>Headers:</h4>
+        <div class="code-block"><pre>Authorization: Bearer {token}</pre></div>
+        <h4>Request Body:</h4>
+        <div class="code-block"><pre>{
+  "search": "frontend",
+  "page": 1,
+  "limit": 10
+}</pre></div>
+        <h4>Response (200):</h4>
+        <div class="code-block"><pre>{
+  "status": true,
+  "message": "Courses fetched",
+  "data": [
+    {
+      "id": 1,
+      "title": "Pemrograman Frontend Modern dengan React dan Angular",
+      "description": "Belajar membangun aplikasi web modern menggunakan React dan Angular dengan praktik terbaik industri",
+      "category": "PROGRAMMING",
+      "instructor_id": 1,
+      "cover_image": null,
+      "start_date": "2025-04-01",
+      "end_date": "2025-06-30",
+      "status": "published",
+      "created_at": "2025-09-05 13:29:25",
+      "updated_at": "2025-09-05 14:55:48",
+      "instructor_name": "Juliana Administrator"
+    },
+    {
+      "id": 2,
+      "title": "Creative Marketing Strategy",
+      "description": "Strategi pemasaran kreatif untuk era digital",
+      "category": "CREATIVE MARKETING",
+      "instructor_id": 2,
+      "cover_image": null,
+      "start_date": "2025-04-15",
+      "end_date": "2025-07-15",
+      "status": "published",
+      "created_at": "2025-09-05 13:29:25",
+      "updated_at": "2025-09-05 14:55:58",
+      "instructor_name": "Dr. Joseph Instructor"
+    },
+    {
+      "id": 3,
+      "title": "Management SDM Modern",
+      "description": "Teknik manajemen sumber daya manusia di era modern",
+      "category": "MANAGEMENT SDM",
+      "instructor_id": 1,
+      "cover_image": null,
+      "start_date": "2025-05-01",
+      "end_date": "2025-08-01",
+      "status": "published",
+      "created_at": "2025-09-05 13:29:25",
+      "updated_at": "2025-09-05 15:03:21",
+      "instructor_name": "Juliana Administrator"
+    },
+    {
+      "id": 4,
+      "title": "Belajar LARAVEL",
+      "description": "Kursus dasar LARAVEL untuk expert",
+      "category": "PROGRAMMING",
+      "instructor_id": 2,
+      "cover_image": null,
+      "start_date": "2025-09-10",
+      "end_date": "2025-10-10",
+      "status": "draft",
+      "created_at": "2025-09-05 22:33:11",
+      "updated_at": "2025-09-05 22:36:20",
+      "instructor_name": "Dr. Joseph Instructor"
+    }
+  ]
+}</pre></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="section" id="dashboard">
+    <h2># Dashboard</h2>
+
+    <div class="endpoint">
+      <div class="endpoint-header">
+        <h3><span class="method post">POST</span> /dashboard/list.php</h3>
+      </div>
+      <div class="endpoint-content">
+        <p><strong>Description:</strong> Get dashboard summary</p>
+        <h4>Headers:</h4>
+        <div class="code-block"><pre>Authorization: Bearer {token}</pre></div>
+        <h4>Response (200):</h4>
+        <div class="code-block"><pre>{
+  "status": true,
+  "message": "Courses fetched",
+  "data": {
+    "top": [
+      {
+        "id": 6,
+        "title": "Belajar React",
+        "description": "Kursus dasar React untuk pemula",
+        "category": "PROGRAMMING",
+        "instructor_id": null,
+        "cover_image": "http",
+        "start_date": "2025-09-10",
+        "end_date": "2025-10-10",
+        "status": "draft",
+        "created_at": "2025-09-05 23:43:19",
+        "updated_at": "2025-09-05 23:43:19"
+      }
+    ],
+    "modul": [
+      {
+        "id": 6,
+        "title": "Belajar React",
+        "description": "Kursus dasar React untuk pemula",
+        "category": "PROGRAMMING",
+        "instructor_id": null,
+        "cover_image": "http",
+        "start_date": "2025-09-10",
+        "end_date": "2025-10-10",
+        "status": "draft",
+        "created_at": "2025-09-05 23:43:19",
+        "updated_at": "2025-09-05 23:43:19"
+      },
+      {
+        "id": 4,
+        "title": "Belajar Node JS",
+        "description": "Kursus dasar Node JS untuk intermediate",
+        "category": "PROGRAMMING",
+        "instructor_id": 2,
+        "cover_image": "http",
+        "start_date": "2025-09-10",
+        "end_date": "2025-10-10",
+        "status": "draft",
+        "created_at": "2025-09-05 22:33:11",
+        "updated_at": "2025-09-05 23:42:33"
+      },
+      {
+        "id": 3,
+        "title": "Management SDM Modern",
+        "description": "Teknik manajemen sumber daya manusia di era modern",
+        "category": "MANAGEMENT SDM",
+        "instructor_id": 1,
+        "cover_image": null,
+        "start_date": "2025-05-01",
+        "end_date": "2025-08-01",
+        "status": "published",
+        "created_at": "2025-09-05 13:29:25",
+        "updated_at": "2025-09-05 15:03:21"
+      }
+    ],
+    "nilai": [
+      {
+        "id": 4,
+        "user_id": 4,
+        "course_id": 2,
+        "points": "78.00",
+        "attempt": 1,
+        "created_at": "2025-09-05 13:29:25",
+        "updated_at": "2025-09-05 13:29:25",
+        "course_title": "Creative Marketing Strategy",
+        "user_name": "Sari Student"
+      },
+      {
+        "id": 1,
+        "user_id": 3,
+        "course_id": 1,
+        "points": "95.00",
+        "attempt": 1,
+        "created_at": "2025-09-05 13:29:25",
+        "updated_at": "2025-09-05 13:29:25",
+        "course_title": "Pemrograman Frontend Modern dengan React dan Angular",
+        "user_name": "Arif Student"
+      }
+    ],
+    "jadwal": [
+      {
+        "id": 3,
+        "course_id": 2,
+        "title": "Marketing Strategy Review",
+        "description": "Review strategi marketing",
+        "scheduled_date": "2025-09-12",
+        "start_time": "10:00:00",
+        "end_time": "11:30:00",
+        "created_at": "2025-09-05 13:29:25",
+        "course_title": "Creative Marketing Strategy",
+        "course_image": null
+      },
+      {
+        "id": 2,
+        "course_id": 1,
+        "title": "Angular Session",
+        "description": "Sesi pembelajaran Angular",
+        "scheduled_date": "2025-09-15",
+        "start_time": "14:00:00",
+        "end_time": "17:00:00",
+        "created_at": "2025-09-05 13:29:25",
+        "course_title": "Pemrograman Frontend Modern dengan React dan Angular",
+        "course_image": null
+      },
+      {
+        "id": 1,
+        "course_id": 1,
+        "title": "React Workshop",
+        "description": "Workshop intensif React.js",
+        "scheduled_date": "2025-09-10",
+        "start_time": "09:00:00",
+        "end_time": "12:00:00",
+        "created_at": "2025-09-05 13:29:25",
+        "course_title": "Pemrograman Frontend Modern dengan React dan Angular",
+        "course_image": null
+      }
+    ]
+  }
+}</pre></div>
+      </div>
+    </div>
+  </div>
+
+    <!-- DASHBOARD GET CLASS -->
+  <div class="section" id="dashboard-getclass">
+    <h2># Dashboard - Get Class</h2>
+
+    <div class="endpoint">
+      <div class="endpoint-header">
+        <h3><span class="method post">POST</span> /dashboard/getClass.php</h3>
+      </div>
+      <div class="endpoint-content">
+        <p><strong>Description:</strong> Get classes for logged-in user</p>
+        <h4>Headers:</h4>
+        <div class="code-block"><pre>Authorization: Bearer {token}</pre></div>
+        <h4>Request Body:</h4>
+        <div class="code-block"><pre>{
+  "search": "Programming"
+}</pre></div>
+        <h4>Response (200):</h4>
+        <div class="code-block"><pre>{
+  "status": true,
+  "message": "class fetched",
+  "data": [
+    {
+      "id": 1,
+      "title": "Pemrograman Frontend Modern dengan React dan Angular",
+      "description": "Belajar membangun aplikasi web modern menggunakan React dan Angular dengan praktik terbaik industri",
+      "category": "PROGRAMMING",
+      "instructor_id": 1,
+      "cover_image": null,
+      "start_date": "2025-04-01",
+      "end_date": "2025-06-30",
+      "status": "published",
+      "created_at": "2025-09-05 13:29:25",
+      "updated_at": "2025-09-05 14:55:48"
+    }
+  ]
+}</pre></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSTRUCTOR COURSE -->
+  <div class="section" id="instructor_course">
+    <h2># Instructor Course</h2>
+
+    <div class="endpoint">
+      <div class="endpoint-header">
+        <h3><span class="method post">POST</span> /instructor_course/list.php</h3>
+      </div>
+      <div class="endpoint-content">
+        <p><strong>Description:</strong> List instructor's courses</p>
+        <h4>Headers:</h4>
+        <div class="code-block"><pre>Authorization: Bearer {token}</pre></div>
+        <h4>Request Body:</h4>
+        <div class="code-block"><pre>{
+  "search": "Belajar",
+  "page": 1,
+  "limit": 5
+}</pre></div>
+        <h4>Response (200):</h4>
+        <div class="code-block"><pre>{
+  "status": true,
+  "message": "Courses fetched",
+  "data": [
+    {
+      "id": 4,
+      "title": "Belajar Node JS",
+      "description": "Kursus dasar Node JS untuk intermediate",
+      "category": "PROGRAMMING",
+      "instructor_id": 2,
+      "cover_image": "http",
+      "start_date": "2025-09-10",
+      "end_date": "2025-10-10",
+      "status": "draft",
+      "created_at": "2025-09-05 22:33:11",
+      "updated_at": "2025-09-05 23:42:33",
+      "instructor_name": "Dr. Joseph Instructor"
+    }
+  ]
+}</pre></div>
+      </div>
+    </div>
+
+    <div class="endpoint">
+      <div class="endpoint-header">
+        <h3><span class="method post">POST</span> /instructor_course/create.php</h3>
+      </div>
+      <div class="endpoint-content">
+        <p><strong>Description:</strong> Assign instructor to course</p>
+        <h4>Request Body:</h4>
+        <div class="code-block"><pre>{
+  "id": 3,
+  "instructor_id": 1
+}</pre></div>
+        <h4>Response (201):</h4>
+        <div class="code-block"><pre>{
+  "status": true,
+  "message": "Instructor Course created"
+}</pre></div>
+      </div>
+    </div>
+
+    <div class="endpoint">
+      <div class="endpoint-header">
+        <h3><span class="method post">POST</span> /instructor_course/delete.php</h3>
+      </div>
+      <div class="endpoint-content">
+        <p><strong>Description:</strong> Remove instructor from course</p>
+        <h4>Request Body:</h4>
+        <div class="code-block"><pre>{
+  "id": 1,
+  "instructor_id": 2
+}</pre></div>
+        <h4>Response (200):</h4>
+        <div class="code-block"><pre>{
+  "status": true,
+  "message": "Instructor Course deleted"
+}</pre></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- USER COURSE -->
+  <div class="section" id="user_course">
+    <h2># User Course</h2>
+
+    <div class="endpoint">
+      <div class="endpoint-header">
+        <h3><span class="method post">POST</span> /user_course/list.php</h3>
+      </div>
+      <div class="endpoint-content">
+        <p><strong>Description:</strong> List user's enrolled courses</p>
+        <h4>Headers:</h4>
+        <div class="code-block"><pre>Authorization: Bearer {token}</pre></div>
+        <h4>Response (200):</h4>
+        <div class="code-block"><pre>{
+  "status": true,
+  "message": "User courses fetched",
+  "data": [
+    {
+      "id": 1,
+      "course_title": "Pemrograman Frontend",
+      "progress": "70%",
+      "status": "ongoing"
+    }
+  ]
+}</pre></div>
+      </div>
+    </div>
+
+    <div class="endpoint">
+      <div class="endpoint-header">
+        <h3><span class="method post">POST</span> /user_course/create.php</h3>
+      </div>
+      <div class="endpoint-content">
+        <p><strong>Description:</strong> Enroll user into a course</p>
+        <h4>Request Body:</h4>
+        <div class="code-block"><pre>{
+  "user_id": 1,
+  "course_id": 3
+}</pre></div>
+        <h4>Response (201):</h4>
+        <div class="code-block"><pre>{
+  "status": true,
+  "message": "User enrolled successfully"
+}</pre></div>
+      </div>
+    </div>
+
+    <div class="endpoint">
+      <div class="endpoint-header">
+        <h3><span class="method post">POST</span> /user_course/update.php</h3>
+      </div>
+      <div class="endpoint-content">
+        <p><strong>Description:</strong> Update user progress/status</p>
+        <h4>Request Body:</h4>
+        <div class="code-block"><pre>{
+  "user_id": 5,
+  "course_id": 1,
+  "progress": 80,
+  "status": "in_progress"
+}</pre></div>
+        <h4>Response (200):</h4>
+        <div class="code-block"><pre>{
+  "status": true,
+  "message": "User course progress updated"
+}</pre></div>
+      </div>
+    </div>
+
+    <div class="endpoint">
+      <div class="endpoint-header">
+        <h3><span class="method post">POST</span> /user_course/delete.php</h3>
+      </div>
+      <div class="endpoint-content">
+        <p><strong>Description:</strong> Unenroll user from course</p>
+        <h4>Request Body:</h4>
+        <div class="code-block"><pre>{
+  "user_id": 5,
+  "course_id": 1
+}</pre></div>
+        <h4>Response (200):</h4>
+        <div class="code-block"><pre>{
+  "status": true,
+  "message": "User unenrolled successfully"
+}</pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>&copy; 2025 - LMS API Documentation</p>
+    <p>Version 1.0 | Last Updated: September 6, 2025</p>
+  </div>
+</body>
+</html>

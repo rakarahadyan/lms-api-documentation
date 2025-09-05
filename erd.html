@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Management System - ERD (Revisi)</title>
+    <style>
+        h1 {
+            text-align: center;
+            color: #2d3748;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        svg {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .table-box {
+            fill: #ffffff;
+            stroke: #4a5568;
+            stroke-width: 2;
+            rx: 8;
+            ry: 8;
+        }
+        
+        .table-header {
+            fill: #667eea;
+            stroke: #4a5568;
+            stroke-width: 2;
+            rx: 8;
+            ry: 8;
+        }
+        
+        .table-title {
+            fill: white;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 14px;
+            font-weight: bold;
+            text-anchor: middle;
+        }
+        
+        .field-text {
+            fill: #2d3748;
+            font-family: 'Consolas', monospace;
+            font-size: 11px;
+        }
+        
+        .pk {
+            fill: #e53e3e;
+            font-weight: bold;
+        }
+        
+        .fk {
+            fill: #3182ce;
+            font-weight: bold;
+        }
+        
+        .relation-line {
+            stroke: #4a5568;
+            stroke-width: 2;
+            marker-end: url(#arrowhead);
+        }
+        
+        .relation-text {
+            fill: #2d3748;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 10px;
+            text-anchor: middle;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="erd-container">
+        <svg viewBox="0 0 1400 750" xmlns="http://www.w3.org/2000/svg">
+  <!-- Arrow marker -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#4a5568" />
+    </marker>
+  </defs>
+
+  <!-- Users Table -->
+  <rect class="table-header" x="50" y="50" width="160" height="25"/>
+  <rect class="table-box" x="50" y="75" width="160" height="140"/>
+  <text class="table-title" x="130" y="67">users</text>
+  <text class="field-text pk" x="60" y="95">🔑 id (PK)</text>
+  <text class="field-text" x="60" y="110">name</text>
+  <text class="field-text" x="60" y="125">email</text>
+  <text class="field-text" x="60" y="140">password</text>
+  <text class="field-text" x="60" y="155">role</text>
+  <text class="field-text" x="60" y="170">profile_image</text>
+  <text class="field-text" x="60" y="185">created_at</text>
+  <text class="field-text" x="60" y="200">updated_at</text>
+
+  <!-- Courses Table -->
+  <rect class="table-header" x="300" y="50" width="160" height="25"/>
+  <rect class="table-box" x="300" y="75" width="160" height="185"/>
+  <text class="table-title" x="380" y="67">courses</text>
+  <text class="field-text pk" x="310" y="95">🔑 id (PK)</text>
+  <text class="field-text" x="310" y="110">title</text>
+  <text class="field-text" x="310" y="125">description</text>
+  <text class="field-text" x="310" y="140">category</text>
+  <text class="field-text fk" x="310" y="155">🔗 instructor_id (FK)</text>
+  <text class="field-text" x="310" y="170">start_date</text>
+  <text class="field-text" x="310" y="185">end_date</text>
+  <text class="field-text" x="310" y="200">status</text>
+  <text class="field-text" x="310" y="215">created_at</text>
+  <text class="field-text" x="310" y="230">updated_at</text>
+
+  <!-- Modules Table -->
+  <rect class="table-header" x="550" y="50" width="160" height="25"/>
+  <rect class="table-box" x="550" y="75" width="160" height="155"/>
+  <text class="table-title" x="630" y="67">modules</text>
+  <text class="field-text pk" x="560" y="95">🔑 id (PK)</text>
+  <text class="field-text fk" x="560" y="110">🔗 course_id (FK)</text>
+  <text class="field-text" x="560" y="125">title</text>
+  <text class="field-text" x="560" y="140">description</text>
+  <text class="field-text" x="560" y="155">order_index</text>
+  <text class="field-text" x="560" y="170">status</text>
+  <text class="field-text" x="560" y="185">created_at</text>
+  <text class="field-text" x="560" y="200">updated_at</text>
+
+  <!-- User Courses Table -->
+  <rect class="table-header" x="50" y="280" width="160" height="25"/>
+  <rect class="table-box" x="50" y="305" width="160" height="125"/>
+  <text class="table-title" x="130" y="297">user_courses</text>
+  <text class="field-text pk" x="60" y="325">🔑 id (PK)</text>
+  <text class="field-text fk" x="60" y="340">🔗 user_id (FK)</text>
+  <text class="field-text fk" x="60" y="355">🔗 course_id (FK)</text>
+  <text class="field-text" x="60" y="370">enrolled_at</text>
+  <text class="field-text" x="60" y="385">progress</text>
+  <text class="field-text" x="60" y="400">status</text>
+  <text class="field-text" x="60" y="415">completed_at</text>
+
+  <!-- User Module Progress Table -->
+  <rect class="table-header" x="300" y="280" width="180" height="25"/>
+  <rect class="table-box" x="300" y="305" width="180" height="140"/>
+  <text class="table-title" x="390" y="297">user_module_progress</text>
+  <text class="field-text pk" x="310" y="325">🔑 id (PK)</text>
+  <text class="field-text fk" x="310" y="340">🔗 user_id (FK)</text>
+  <text class="field-text fk" x="310" y="355">🔗 module_id (FK)</text>
+  <text class="field-text" x="310" y="370">progress_percentage</text>
+  <text class="field-text" x="310" y="385">started_at</text>
+  <text class="field-text" x="310" y="400">completed_at</text>
+  <text class="field-text" x="310" y="415">status</text>
+  <text class="field-text" x="310" y="430">updated_at</text>
+
+  <!-- Scores Table -->
+  <rect class="table-header" x="550" y="280" width="160" height="25"/>
+  <rect class="table-box" x="550" y="305" width="160" height="140"/>
+  <text class="table-title" x="630" y="297">scores</text>
+  <text class="field-text pk" x="560" y="325">🔑 id (PK)</text>
+  <text class="field-text fk" x="560" y="340">🔗 user_id (FK)</text>
+  <text class="field-text fk" x="560" y="355">🔗 module_id (FK)</text>
+  <text class="field-text" x="560" y="370">score</text>
+  <text class="field-text" x="560" y="385">max_score</text>
+  <text class="field-text" x="560" y="400">attempt</text>
+  <text class="field-text" x="560" y="415">created_at</text>
+  <text class="field-text" x="560" y="430">updated_at</text>
+
+  <!-- Schedules Table -->
+  <rect class="table-header" x="800" y="50" width="160" height="25"/>
+  <rect class="table-box" x="800" y="75" width="160" height="155"/>
+  <text class="table-title" x="880" y="67">schedules</text>
+  <text class="field-text pk" x="810" y="95">🔑 id (PK)</text>
+  <text class="field-text fk" x="810" y="110">🔗 course_id (FK)</text>
+  <text class="field-text" x="810" y="125">title</text>
+  <text class="field-text" x="810" y="140">description</text>
+  <text class="field-text" x="810" y="155">scheduled_date</text>
+  <text class="field-text" x="810" y="170">start_time</text>
+  <text class="field-text" x="810" y="185">end_time</text>
+  <text class="field-text" x="810" y="200">created_at</text>
+
+  <!-- Notifications Table -->
+  <rect class="table-header" x="800" y="280" width="160" height="25"/>
+  <rect class="table-box" x="800" y="305" width="160" height="140"/>
+  <text class="table-title" x="880" y="297">notifications</text>
+  <text class="field-text pk" x="810" y="325">🔑 id (PK)</text>
+  <text class="field-text fk" x="810" y="340">🔗 user_id (FK)</text>
+  <text class="field-text" x="810" y="355">title</text>
+  <text class="field-text" x="810" y="370">message</text>
+  <text class="field-text" x="810" y="385">type</text>
+  <text class="field-text" x="810" y="400">is_read</text>
+  <text class="field-text" x="810" y="415">created_at</text>
+
+  <!-- Chats Table -->
+  <rect class="table-header" x="1050" y="280" width="160" height="25"/>
+  <rect class="table-box" x="1050" y="305" width="160" height="125"/>
+  <text class="table-title" x="1130" y="297">chats</text>
+  <text class="field-text pk" x="1060" y="325">🔑 id (PK)</text>
+  <text class="field-text fk" x="1060" y="340">🔗 user_id (FK)</text>
+  <text class="field-text fk" x="1060" y="355">🔗 course_id (FK)</text>
+  <text class="field-text" x="1060" y="370">message</text>
+  <text class="field-text" x="1060" y="385">created_at</text>
+
+  <!-- Relations -->
+  <line class="relation-line" x1="130" y1="215" x2="130" y2="280"/>
+  <text class="relation-text" x="140" y="250">1:N</text>
+  <line class="relation-line" x1="300" y1="160" x2="210" y2="340"/>
+  <text class="relation-text" x="255" y="250">1:N</text>
+  <line class="relation-line" x1="460" y1="130" x2="550" y2="130"/>
+  <text class="relation-text" x="505" y="125">1:N</text>
+  <line class="relation-line" x1="210" y1="160" x2="300" y2="340"/>
+  <text class="relation-text" x="255" y="250">1:N</text>
+  <line class="relation-line" x1="630" y1="230" x2="480" y2="355"/>
+  <text class="relation-text" x="555" y="290">1:N</text>
+  <line class="relation-line" x1="210" y1="140" x2="550" y2="340"/>
+  <text class="relation-text" x="380" y="240">1:N</text>
+  <line class="relation-line" x1="630" y1="230" x2="630" y2="280"/>
+  <text class="relation-text" x="640" y="255">1:N</text>
+  <line class="relation-line" x1="460" y1="110" x2="800" y2="130"/>
+  <text class="relation-text" x="630" y="115">1:N</text>
+  <line class="relation-line" x1="210" y1="120" x2="800" y2="340"/>
+  <text class="relation-text" x="505" y="230">1:N</text>
+  <!-- New relation: Users to Courses (instructor) -->
+  <line class="relation-line" x1="210" y1="100" x2="300" y2="150"/>
+  <text class="relation-text" x="255" y="120">1:N</text>
+  <!-- New relation: Users to Chats -->
+  <line class="relation-line" x1="210" y1="100" x2="1050" y2="340"/>
+  <text class="relation-text" x="640" y="200">1:N</text>
+  <!-- New relation: Courses to Chats -->
+  <line class="relation-line" x1="460" y1="140" x2="1050" y2="360"/>
+  <text class="relation-text" x="750" y="240">1:N</text>
+</svg>
+    </div>
+
+</body>
+
+</html>
