@@ -166,128 +166,163 @@
         <div class="code-block"><pre>Authorization: Bearer {token}</pre></div>
         <h4>Response (200):</h4>
         <div class="code-block"><pre>{
-  "status": true,
-  "message": "Courses fetched",
-  "data": {
-    "top": [
-      {
-        "id": 6,
-        "title": "Belajar React",
-        "description": "Kursus dasar React untuk pemula",
-        "category": "PROGRAMMING",
-        "instructor_id": null,
-        "cover_image": "http",
-        "start_date": "2025-09-10",
-        "end_date": "2025-10-10",
-        "status": "draft",
-        "created_at": "2025-09-05 23:43:19",
-        "updated_at": "2025-09-05 23:43:19"
-      }
-    ],
-    "modul": [
-      {
-        "id": 6,
-        "title": "Belajar React",
-        "description": "Kursus dasar React untuk pemula",
-        "category": "PROGRAMMING",
-        "instructor_id": null,
-        "cover_image": "http",
-        "start_date": "2025-09-10",
-        "end_date": "2025-10-10",
-        "status": "draft",
-        "created_at": "2025-09-05 23:43:19",
-        "updated_at": "2025-09-05 23:43:19"
-      },
-      {
-        "id": 4,
-        "title": "Belajar Node JS",
-        "description": "Kursus dasar Node JS untuk intermediate",
-        "category": "PROGRAMMING",
-        "instructor_id": 2,
-        "cover_image": "http",
-        "start_date": "2025-09-10",
-        "end_date": "2025-10-10",
-        "status": "draft",
-        "created_at": "2025-09-05 22:33:11",
-        "updated_at": "2025-09-05 23:42:33"
-      },
-      {
-        "id": 3,
-        "title": "Management SDM Modern",
-        "description": "Teknik manajemen sumber daya manusia di era modern",
-        "category": "MANAGEMENT SDM",
-        "instructor_id": 1,
-        "cover_image": null,
-        "start_date": "2025-05-01",
-        "end_date": "2025-08-01",
-        "status": "published",
-        "created_at": "2025-09-05 13:29:25",
-        "updated_at": "2025-09-05 15:03:21"
-      }
-    ],
-    "nilai": [
-      {
-        "id": 4,
-        "user_id": 4,
-        "course_id": 2,
-        "points": "78.00",
-        "attempt": 1,
-        "created_at": "2025-09-05 13:29:25",
-        "updated_at": "2025-09-05 13:29:25",
-        "course_title": "Creative Marketing Strategy",
-        "user_name": "Sari Student"
-      },
-      {
-        "id": 1,
-        "user_id": 3,
-        "course_id": 1,
-        "points": "95.00",
-        "attempt": 1,
-        "created_at": "2025-09-05 13:29:25",
-        "updated_at": "2025-09-05 13:29:25",
-        "course_title": "Pemrograman Frontend Modern dengan React dan Angular",
-        "user_name": "Arif Student"
-      }
-    ],
-    "jadwal": [
-      {
-        "id": 3,
-        "course_id": 2,
-        "title": "Marketing Strategy Review",
-        "description": "Review strategi marketing",
-        "scheduled_date": "2025-09-12",
-        "start_time": "10:00:00",
-        "end_time": "11:30:00",
-        "created_at": "2025-09-05 13:29:25",
-        "course_title": "Creative Marketing Strategy",
-        "course_image": null
-      },
-      {
-        "id": 2,
-        "course_id": 1,
-        "title": "Angular Session",
-        "description": "Sesi pembelajaran Angular",
-        "scheduled_date": "2025-09-15",
-        "start_time": "14:00:00",
-        "end_time": "17:00:00",
-        "created_at": "2025-09-05 13:29:25",
-        "course_title": "Pemrograman Frontend Modern dengan React dan Angular",
-        "course_image": null
-      },
-      {
-        "id": 1,
-        "course_id": 1,
-        "title": "React Workshop",
-        "description": "Workshop intensif React.js",
-        "scheduled_date": "2025-09-10",
-        "start_time": "09:00:00",
-        "end_time": "12:00:00",
-        "created_at": "2025-09-05 13:29:25",
-        "course_title": "Pemrograman Frontend Modern dengan React dan Angular",
-        "course_image": null
-      }
-    ]
-  }
+    "status": true,
+    "message": "Courses fetched",
+    "data": {
+        "top": [
+            {
+                "id": 4,
+                "title": "Belajar Node JS",
+                "description": "Kursus dasar Node JS untuk intermediate",
+                "category": "PROGRAMMING",
+                "instructor_id": 2,
+                "cover_image": "http",
+                "start_date": "2025-09-10",
+                "end_date": "2025-10-10",
+                "status": "draft",
+                "created_at": "2025-09-05 22:33:11",
+                "updated_at": "2025-09-05 23:42:33",
+                "instructor_name": "Dr. Joseph Instructor"
+            }
+        ],
+        "modul": {
+            "PROGRAMMING": [
+                {
+                    "id": 6,
+                    "title": "Belajar React",
+                    "description": "Kursus dasar React untuk pemula",
+                    "category": "PROGRAMMING",
+                    "instructor_id": null,
+                    "cover_image": "http",
+                    "start_date": "2025-09-10",
+                    "end_date": "2025-10-10",
+                    "status": "draft",
+                    "created_at": "2025-09-05 23:43:19",
+                    "updated_at": "2025-09-05 23:43:19"
+                },
+                {
+                    "id": 4,
+                    "title": "Belajar Node JS",
+                    "description": "Kursus dasar Node JS untuk intermediate",
+                    "category": "PROGRAMMING",
+                    "instructor_id": 2,
+                    "cover_image": "http",
+                    "start_date": "2025-09-10",
+                    "end_date": "2025-10-10",
+                    "status": "draft",
+                    "created_at": "2025-09-05 22:33:11",
+                    "updated_at": "2025-09-05 23:42:33"
+                },
+                {
+                    "id": 1,
+                    "title": "Pemrograman Frontend Modern dengan React dan Angular",
+                    "description": "Belajar membangun aplikasi web modern menggunakan React dan Angular dengan praktik terbaik industri",
+                    "category": "PROGRAMMING",
+                    "instructor_id": 1,
+                    "cover_image": null,
+                    "start_date": "2025-04-01",
+                    "end_date": "2025-06-30",
+                    "status": "published",
+                    "created_at": "2025-09-05 13:29:25",
+                    "updated_at": "2025-09-05 14:55:48"
+                }
+            ],
+            "CREATIVE MARKETING": [
+                {
+                    "id": 2,
+                    "title": "Creative Marketing Strategy",
+                    "description": "Strategi pemasaran kreatif untuk era digital",
+                    "category": "CREATIVE MARKETING",
+                    "instructor_id": 2,
+                    "cover_image": null,
+                    "start_date": "2025-04-15",
+                    "end_date": "2025-07-15",
+                    "status": "published",
+                    "created_at": "2025-09-05 13:29:25",
+                    "updated_at": "2025-09-05 14:55:58"
+                }
+            ],
+            "MANAGEMENT SDM": [
+                {
+                    "id": 3,
+                    "title": "Management SDM Modern",
+                    "description": "Teknik manajemen sumber daya manusia di era modern",
+                    "category": "MANAGEMENT SDM",
+                    "instructor_id": null,
+                    "cover_image": null,
+                    "start_date": "2025-05-01",
+                    "end_date": "2025-08-01",
+                    "status": "published",
+                    "created_at": "2025-09-05 13:29:25",
+                    "updated_at": "2025-09-06 01:26:31"
+                }
+            ]
+        },
+        "nilai": [
+            {
+                "id": 4,
+                "user_id": 4,
+                "course_id": 2,
+                "points": "78.00",
+                "attempt": 1,
+                "created_at": "2025-09-05 13:29:25",
+                "updated_at": "2025-09-05 13:29:25",
+                "course_title": "Creative Marketing Strategy",
+                "category": "CREATIVE MARKETING",
+                "user_name": "Sari Student"
+            },
+            {
+                "id": 1,
+                "user_id": 3,
+                "course_id": 1,
+                "points": "95.00",
+                "attempt": 1,
+                "created_at": "2025-09-05 13:29:25",
+                "updated_at": "2025-09-05 13:29:25",
+                "course_title": "Pemrograman Frontend Modern dengan React dan Angular",
+                "category": "PROGRAMMING",
+                "user_name": "Arif Student"
+            }
+        ],
+        "jadwal": [
+            {
+                "id": 3,
+                "course_id": 2,
+                "title": "Marketing Strategy Review",
+                "description": "Review strategi marketing",
+                "scheduled_date": "2025-09-12",
+                "start_time": "10:00:00",
+                "end_time": "11:30:00",
+                "created_at": "2025-09-05 13:29:25",
+                "course_title": "Creative Marketing Strategy",
+                "course_image": null
+            },
+            {
+                "id": 2,
+                "course_id": 1,
+                "title": "Angular Session",
+                "description": "Sesi pembelajaran Angular",
+                "scheduled_date": "2025-09-15",
+                "start_time": "14:00:00",
+                "end_time": "17:00:00",
+                "created_at": "2025-09-05 13:29:25",
+                "course_title": "Pemrograman Frontend Modern dengan React dan Angular",
+                "course_image": null
+            },
+            {
+                "id": 1,
+                "course_id": 1,
+                "title": "React Workshop",
+                "description": "Workshop intensif React.js",
+                "scheduled_date": "2025-09-10",
+                "start_time": "09:00:00",
+                "end_time": "12:00:00",
+                "created_at": "2025-09-05 13:29:25",
+                "course_title": "Pemrograman Frontend Modern dengan React dan Angular",
+                "course_image": null
+            }
+        ]
+    }
 }</pre></div>
       </div>
     </div>
